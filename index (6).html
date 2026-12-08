@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noble Thread – Clothing Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#6b6b6b;--line:#e2e2e2;--card:#ececec;--sale:#b3261e;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--fg:#f2f2f2;--mut:#a0a0a0;--line:#2c2c2c;--card:#1e1e1e;--sale:#ff8a80}}
+*{box-sizing:inherit}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:13px 'Jost',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.ann{background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:calc(9px + env(safe-area-inset-top,0px)) 14px 9px;font-size:12px}
+.ann span{text-align:center;flex:1}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 16px}
+.logo{font:400 26px 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;text-align:center}
+.ic{display:flex;gap:16px;justify-content:flex-end;font-size:18px}.ic sup{font-size:10px}.ic i{pointer-events:none}
+.hero{position:relative;height:calc(100svh - 120px);min-height:420px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12%;text-align:center;overflow:hidden}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1s}.hs.on{opacity:1}
+.hero h1,.bn h2{font:400 clamp(34px,9vw,56px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;margin:0 0 14px;position:relative}
+.ul{position:relative;border-bottom:1px solid currentColor;padding-bottom:3px;font-size:12px;letter-spacing:.12em}
+.hs,.tile,.bn{background-size:cover;background-position:center}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.tile{position:relative;aspect-ratio:3/4;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;font-size:12px;letter-spacing:.06em}
+.tile:after,.bn:after,.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#0007)}
+.tile>*{position:relative;z-index:1}
+.bn{position:relative;height:300px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:26px;text-align:center}
+.bn>*{position:relative;z-index:1}.bn small{letter-spacing:.2em;font-size:11px}.bn p{margin:0;font-family:'Cormorant Garamond',Georgia,serif}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:min(200px,52%);gap:12px;overflow-x:auto;padding:16px 12px 24px;scroll-snap-type:x mandatory}
+.card{scroll-snap-align:start;position:relative;text-align:center}
+.img{aspect-ratio:3/4;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:10px;letter-spacing:.15em;overflow:hidden;position:relative}
+.add{position:absolute;left:6px;right:6px;bottom:6px;padding:9px;background:var(--fg);color:var(--bg);font-size:10px;letter-spacing:.12em}
+@media(hover:hover){.add{bottom:-40px;transition:.3s}.card:hover .add{bottom:6px}}
+.tag{position:absolute;top:0;left:0;z-index:2;background:#000;color:#fff;font-size:10px;padding:3px 7px}
+.sw{display:flex;gap:6px;justify-content:center;margin:10px 0 4px}.sw i{width:11px;height:11px;border-radius:50%;border:1px solid var(--line)}
+.card h3{margin:6px 0 4px;font-size:12px;font-weight:400;letter-spacing:.04em}
+.st{color:#e8a317;font-size:12px}.st span{color:var(--mut)}
+.pr s{color:var(--mut);margin-right:6px}.pr b{font-weight:500}
+.menu{position:fixed;inset:0;background:var(--bg);z-index:30;transform:translateX(-100%);transition:.3s;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 24px}
+.menu.on{transform:none}.mh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:12px}
+.mi{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 4px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-align:left}
+.sub{display:none;padding-left:16px}.sub.on{display:block}.mi.s{color:var(--mut)}
+.top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;background:var(--bg);box-shadow:0 2px 8px #0003;z-index:9;font-size:18px}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--bg);transform:translateX(100%);transition:.3s;z-index:40;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 16px}
+#dr.on{transform:none}.dh{display:flex;justify-content:space-between;letter-spacing:.15em;margin-bottom:10px}
+#ci{flex:1;overflow:auto}.ci{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.ci button{color:var(--mut);font-size:12px}
+.tot{display:flex;justify-content:space-between;padding:14px 0;font-weight:600}.co{width:100%;padding:14px;background:var(--fg);color:var(--bg);letter-spacing:.15em}
+footer{padding:30px 16px;border-top:1px solid var(--line);line-height:2;margin-top:10px}
+footer h4{margin:18px 0 4px;letter-spacing:.15em;font-size:12px}footer a{display:block;color:var(--mut)}
+.nl{display:flex;gap:6px}.nl input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}.nl button{padding:10px 14px;background:var(--fg);color:var(--bg)}
+.soc{display:flex;gap:18px;margin-top:8px;font-size:18px}.soc a{display:inline}
+.copy{color:var(--mut);margin-top:20px;font-size:12px;text-align:center}
+</style></head><body>
+<div class="ann"><button id="ap" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><span id="at">Free delivery on orders above Rs.5,000</span><button id="an" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div>
+<header><button id="bg" aria-label="Menu" style="font-size:20px;justify-self:start"><i class="fa-solid fa-bars"></i></button><a class="logo" href="#">noble</a><div class="ic"><span><i class="fa-solid fa-magnifying-glass"></i></span><button id="cb" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><sup id="cc">0</sup></button></div></header>
+
+<div class="menu" id="menu"><div class="mh"><button id="mx" style="font-size:22px;justify-self:start"><i class="fa-solid fa-xmark"></i></button><span class="logo">noble</span><span></span></div>
+<a class="mi" href="#top" data-c>HOME</a><a class="mi" href="#cats" data-c>NEW ARRIVALS</a><a class="mi" href="#cats" data-c>HOODIES</a><a class="mi" href="#cats" data-c>JACKETS</a><a class="mi" href="#cats" data-c>BOTTOMS</a><a class="mi" href="#polos" data-c>OVERSIZED POLOS</a>
+<button class="mi" data-t="s1">HERITAGE <span><i class="fa-solid fa-chevron-right"></i></span></button><div class="sub" id="s1"><a class="mi s" href="#polos" data-c>TEXTURED</a><a class="mi s" href="#polos" data-c>ZIP</a></div>
+<button class="mi" data-t="s2">THE COLLECTION <span><i class="fa-solid fa-chevron-right"></i></span></button><div class="sub" id="s2"><a class="mi s" href="#shirts" data-c>SHIRTS</a><a class="mi s" href="#coats" data-c>OVERCOATS</a><a class="mi s" href="#polos" data-c>POLOS</a></div>
+<a class="mi" href="#cats" data-c>CAPS</a><a class="mi" href="#cats" data-c>CLEARANCE SALE</a>
+<p style="margin:22px 4px"><i class="fa-regular fa-user"></i>&nbsp; Register / Login</p></div>
+
+<div class="hero" id="top"><div class="hs on" style="background:linear-gradient(#cfe3ea,#1d2a33 60%,#0c1013)"></div><div class="hs" style="background:linear-gradient(#e7dccd,#4a3a2c 60%,#1a1410)"></div><div class="hs" style="background:linear-gradient(#bfc9d4,#2a3a4d 60%,#10161e)"></div>
+<h1>WINTER DROP</h1><a class="ul" href="#cats">LIVE NOW</a></div>
+
+<div class="tiles" id="cats">
+<a class="tile" href="#polos" style="background:linear-gradient(160deg,#6b5b4d,#2a211a)">JACKETS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+<a class="tile" href="#polos" style="background:linear-gradient(160deg,#2c3a55,#0f1624)">OVERSIZED POLOS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+<a class="tile" href="#shirts" style="background:linear-gradient(160deg,#8a7a63,#3a2f23)">POLOS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+<a class="tile" href="#coats" style="background:linear-gradient(160deg,#cdbfa8,#7d6f5a)">BOTTOMS <span><i class="fa-solid fa-arrow-right-long"></i></span></a></div>
+<div id="app"></div>
+
+<footer><h4>OUR COMPANY</h4><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">FAQs</a><a href="#">Terms of Service</a>
+<h4>POLICIES</h4><a href="#">Shipping &amp; Handling</a><a href="#">Exchange Policy</a><a href="#">Privacy Policy</a>
+<h4>GET IN TOUCH</h4><div><i class="fa-solid fa-phone"></i>&nbsp; +00 000 0000000</div><div><i class="fa-regular fa-envelope"></i>&nbsp; hello@noblethread.com</div>
+<div class="soc"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div>
+<h4>NEWSLETTER</h4><div class="nl"><input placeholder="Your email"><button type="button">Subscribe</button></div>
+<div class="copy">© 2026 Noble Thread. All rights reserved.</div></footer>
+<button class="top" id="up" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<aside id="dr"><div class="dh"><span>YOUR CART</span><button id="cx" style="font-size:20px"><i class="fa-solid fa-xmark"></i></button></div><div id="ci"></div><div class="tot"><span>Total</span><span id="tt"></span></div><button class="co" type="button">CHECKOUT</button></aside>
+<script>
+var $=function(i){return document.getElementById(i)},f=function(n){return"Rs."+n.toLocaleString("en-US")+".00"},cart=[];
+var U=function(id,w){return"https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&q=70&w="+w};
+var IMG={
+hero:[U("1621774404932-6c1016051fa5",1000),U("1700993443774-306a87b16ae1",1000),U("1654719796836-62b889d4598d",1000)],
+tiles:[U("1485742217969-f1e4cd444fe8",600),U("1677533069584-842e84b3d49c",600),U("1625327009034-039a65fa3153",600),U("1555583743-991174c11425",600)],
+banners:[U("1625327009034-039a65fa3153",1000),U("1611312449408-fcece27cdbb7",1000),U("1675877879221-871aa9f7c314",1000)],
+p:{
+"Zip Polo – Pack of 2":U("1625327009034-039a65fa3153",500),
+"Zip Polo – Pack of 3":U("1553591589-2e96ef7eca65",500),
+"Textured Polo – Black":U("1555258577-9c68a1b59f1d",500),
+"Textured Polo – Beige":U("1700993443774-306a87b16ae1",500),
+"Check Shirt – Blue":U("1611312449408-fcece27cdbb7",500),
+"Stripe Shirt – Grey":U("1555583743-991174c11425",500),
+"Stripe Shirt – Olive":U("1571153041245-5c72320bc914",500),
+"Overcoat – Black":U("1621774404932-6c1016051fa5",500),
+"Overcoat – Beige":U("1614252368727-99517bc90d7b",500),
+"Overcoat – Pack of 2":U("1654719796836-62b889d4598d",500)}};
+var C=["#111","#f2f2f2","#6f8fb3","#c0502d","#6b7a4a"];
+var S=[
+["polos","HERITAGE","POLOS","Polos that carry a timeless style.","linear-gradient(#cdb99a,#5a4632)",[["Zip Polo – Pack of 2",6600,5999,0,0],["Zip Polo – Pack of 3",10500,7999,1,0],["Textured Polo – Black",5000,2499,0,4.9],["Textured Polo – Beige",5000,2499,0,0]]],
+["shirts","FULL SLEEVES","SHIRTS","Classic style, new era fit.","linear-gradient(#b9c7d3,#3d5266)",[["Check Shirt – Blue",7000,4999,0,4.4],["Stripe Shirt – Grey",7000,3199,1,5],["Stripe Shirt – Olive",7000,3199,0,0]]],
+["coats","LONG","OVERCOATS","Command attention with every step.","linear-gradient(#7a6a58,#1c1612)",[["Overcoat – Black",12000,4999,0,4.3],["Overcoat – Beige",12000,4999,1,5],["Overcoat – Pack of 2",24000,9499,0,0]]]];
+$("app").innerHTML=S.map(function(s,si){return'<div id="'+s[0]+'" class="bn" style="background:'+s[4]+'"><small>'+s[1]+'</small><h2>'+s[2]+'</h2><p>'+s[3]+'</p></div><div class="row">'+
+s[5].map(function(p,pi){var r=p[4],n=Math.round(r||0),st=('<i class="fa-solid fa-star"></i>'.repeat(n)+'<i class="fa-regular fa-star"></i>'.repeat(5-n));
+return'<div class="card"><div class="img"'+(IMG.p[p[0]]?' style="background:url('+IMG.p[p[0]]+') center/cover"':'')+'>'+(IMG.p[p[0]]?'':'PRODUCT IMAGE')+(p[3]?'<span class="tag">SOLD OUT</span>':'<button class="add" data-s="'+si+'" data-p="'+pi+'"><i class="fa-solid fa-bag-shopping" data-s="'+si+'" data-p="'+pi+'" style="margin-right:6px"></i>ADD TO CART</button>')+'</div><div class="sw">'+C.slice(0,4).map(function(c){return'<i style="background:'+c+'"></i>'}).join("")+'</div><h3>'+p[0].toUpperCase()+'</h3><div class="st">'+st+' <span>('+(r?"5":"0")+')</span></div><div class="pr"><s>'+f(p[1])+'</s><b>'+f(p[2])+'</b></div></div>'}).join("")+'</div>'}).join("");
+function draw(){$("cc").textContent=cart.length;$("ci").innerHTML=cart.length?cart.map(function(p,i){return'<div class="ci"><div>'+p[0]+'<br><b>'+f(p[2])+'</b></div><button data-r="'+i+'" aria-label="Remove"><i class="fa-regular fa-trash-can" data-r="'+i+'"></i></button></div>'}).join(""):'<p style="color:var(--mut)">Your cart is empty.</p>';$("tt").textContent=f(cart.reduce(function(a,p){return a+p[2]},0))}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.dataset.p!==undefined){cart.push(S[t.dataset.s][5][t.dataset.p]);draw();$("dr").classList.add("on")}
+if(t.dataset.r!==undefined){cart.splice(+t.dataset.r,1);draw()}
+var b=t.closest("[data-t]");if(b)$(b.dataset.t).classList.toggle("on");
+if(t.closest("[data-c]"))$("menu").classList.remove("on")});
+$("bg").onclick=function(){$("menu").classList.add("on")};$("mx").onclick=function(){$("menu").classList.remove("on")};
+$("cb").onclick=function(){$("dr").classList.add("on")};$("cx").onclick=function(){$("dr").classList.remove("on")};
+$("up").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+var M=["Free delivery on orders above Rs.5,000","Winter drop is live now!"],mi=0;
+function am(d){mi=(mi+d+M.length)%M.length;$("at").textContent=M[mi]}$("ap").onclick=function(){am(-1)};$("an").onclick=function(){am(1)};
+var hs=document.querySelectorAll(".hs"),h=0;setInterval(function(){hs[h].classList.remove("on");h=(h+1)%hs.length;hs[h].classList.add("on")},4500);
+function setBg(q,a){document.querySelectorAll(q).forEach(function(e,i){if(a[i])e.style.backgroundImage="url("+a[i]+")"})}
+setBg(".hs",IMG.hero);setBg(".tile",IMG.tiles);setBg(".bn",IMG.banners);
+draw();
+</script></body></html>
