@@ -102,26 +102,130 @@ footer .ct a{display:inline}
 .sm{color:var(--mut);padding:14px 0;font-size:13px}
 .sch{border:1px solid #111;padding:8px 14px;margin:6px 6px 0 0;font-size:12px;letter-spacing:.08em}
 .card.hit .img{outline:2px solid #111;outline-offset:3px}
+
+/* ===== product + category pages ===== */
+.card[data-id]{cursor:pointer}
+#pg{max-width:1200px;margin:0 auto;padding:14px 14px 44px}
+.bc{font-size:11px;color:var(--mut);letter-spacing:.06em;margin:4px 0 16px;text-transform:uppercase}.bc a:hover{color:var(--fg)}.bc span{margin:0 7px}
+.pd{display:grid;gap:22px}
+@media(min-width:800px){.pd{grid-template-columns:1.05fr 1fr;gap:52px;align-items:start}.pgal{position:sticky;top:80px}}
+.big{aspect-ratio:3/4;background:var(--card) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:10px;letter-spacing:.15em}
+.pi h1{font:400 clamp(22px,5vw,32px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.05em;margin:0 0 8px;text-transform:uppercase}
+.pp{font-size:18px;margin:10px 0 0}.pp s{color:var(--mut);margin-right:8px;font-size:14px}.pp b{font-weight:500}
+.pp em{font-style:normal;background:var(--sale);color:#fff;font-size:10px;padding:3px 7px;margin-left:10px;letter-spacing:.08em;vertical-align:middle}
+.lb{font-size:11px;letter-spacing:.12em;color:var(--mut);margin:20px 0 9px}.lb b{color:var(--fg);font-weight:500}
+.opt{display:flex;gap:9px;flex-wrap:wrap}
+.opt .sz{min-width:46px;height:40px;border:1px solid var(--line);padding:0 12px;letter-spacing:.05em}
+.opt .sz.on{border-color:#111;background:#111;color:#fff}
+.opt .cs{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}.opt .cs.on{outline:2px solid #111;outline-offset:2px}
+.qty{display:inline-flex;border:1px solid var(--line);align-items:center}.qty button{width:40px;height:40px;font-size:17px}.qty span{min-width:38px;text-align:center}
+.btn{display:block;width:100%;padding:15px;letter-spacing:.14em;font-size:12px;text-align:center;border:1px solid #111;margin-top:10px}
+.btn.p{background:#111;color:#fff}.btn[disabled]{opacity:.45;cursor:not-allowed}
+#pm{color:var(--sale);font-size:12px;min-height:16px;margin-top:10px}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line);padding:14px 0}.acc summary{cursor:pointer;letter-spacing:.08em;font-size:12px}
+.acc p{color:var(--mut);line-height:1.7;margin:10px 0 0}
+.sh{font:400 clamp(22px,6vw,30px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;text-align:center;margin:46px 0 18px}
+.ch{text-align:center;padding:22px 10px 16px}
+.ch h1{font:400 clamp(32px,8vw,50px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;margin:0}
+.ch p{color:var(--mut);margin:6px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;border:1px solid var(--line);padding:8px 14px;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.chips a.on{background:#111;color:#fff;border-color:#111}
+.tb{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px;color:var(--mut)}
+.tb select{border:1px solid var(--line);padding:8px 10px;font:inherit;background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 10px}
+@media(min-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:28px 16px}}
+.empty{text-align:center;color:var(--mut);padding:60px 10px}.empty a{display:inline-block;margin-top:14px;border-bottom:1px solid #111;color:#111;padding-bottom:3px;letter-spacing:.12em;font-size:12px}
+
+/* ===== product page v2 (store-style layout) ===== */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 16px;flex-wrap:wrap}.bar .bc{margin:0}
+.pn{display:flex;gap:18px;font-size:11px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}.pn a:hover{color:var(--fg)}.pn .off{opacity:.35;pointer-events:none}
+.thm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.thm button{aspect-ratio:1;background:var(--card) center/cover no-repeat;border:1px solid transparent;opacity:.75}.thm button.on{border-color:#111;opacity:1}
+.vd{font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin:0 0 10px}.vd a:hover{color:var(--fg)}
+.bdg{display:inline-block;background:#111;color:#fff;font-size:10px;padding:3px 10px;border-radius:20px;letter-spacing:.06em;vertical-align:middle;margin-left:10px}
+.pp em{background:none;color:var(--sale);padding:0;margin-left:10px;font-size:12px;letter-spacing:.04em}
+.opt .sz{border-radius:30px;padding:0 18px;min-width:0;height:40px;font-size:11px;letter-spacing:.08em}
+.btn[disabled]{background:#fff;color:#111}
+.sv{display:flex;gap:26px;margin:22px 0 0;font-size:12px;letter-spacing:.04em;flex-wrap:wrap}.sv i{margin-right:8px}
+.ds h3{font:500 13px 'Jost',sans-serif;letter-spacing:.12em;margin:26px 0 10px}.ds p{color:var(--mut);line-height:1.75;margin:0}
+
+/* ===== hover effects ===== */
+.img::before,.img::after{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;transition:transform .6s cubic-bezier(.2,.6,.2,1),opacity .45s}
+.img::after{background-image:var(--bg2,none);opacity:0}
+.img .add,.img .tag{z-index:2}
+.card h3{transition:color .2s}
+@media(hover:hover){
+#home .card:hover .img::before,#home .card:hover .img::after{transform:scale(1.08)}
+#home .card:hover .img::after{opacity:1}
+#home .add:hover{background:#111;color:#fff}
+.tile span{transition:transform .3s}.tile:hover span{transform:translateX(5px)}
+#home .tile:hover::before{transform:scale(1.08)}
+}
+@media(hover:none){#home .card:active .img::before,#home .card:active .img::after{transform:scale(1.05)}#home .card:active .img::after{opacity:1}}
+.big{overflow:hidden}
+.big::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;transition:transform .3s ease-out;transform-origin:var(--ox,50%) var(--oy,50%)}
+.thm button{transition:opacity .2s,border-color .2s}
+
+.ul.va{border-bottom:0;padding-bottom:0}
+.tile{overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+
+.sw i.x{position:relative;overflow:hidden}
+.sw i.x::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55)}
+.sw i.x::after{content:"";position:absolute;inset:0;border:1.5px solid #222;border-radius:50%;background:linear-gradient(to top right,transparent calc(50% - .75px),#222 calc(50% - .75px),#222 calc(50% + .75px),transparent calc(50% + .75px));opacity:0;transition:opacity .2s}
+#home .sw i.x:hover::after{opacity:1}
+.va i{margin-left:8px;font-size:11px;transition:transform .3s}.va:hover i{transform:translateX(4px)}
+
+/* colour dot hover ring (home) */
+#home .sw i{transition:transform .2s,outline-color .2s;outline:1.5px solid transparent;outline-offset:2px}
+@media(hover:hover){
+#home .sw i:hover{outline-color:#111;transform:scale(1.15)}
+#home .sw i.x:hover{outline-color:#b5b5b5}}
+
+/* product page: colour options */
+#pg .sz.colp{display:inline-flex;align-items:center;gap:8px}
+#pg .cd{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);position:relative;overflow:hidden;flex:none;display:inline-block}
+#pg .sz.x{color:#9a9a9a;border-style:dashed}
+#pg .sz.x .cd::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.55)}
+#pg .sz.x .cd::after{content:"";position:absolute;inset:0;border:1.5px solid #222;border-radius:50%;background:linear-gradient(to top right,transparent calc(50% - .75px),#222 calc(50% - .75px),#222 calc(50% + .75px),transparent calc(50% + .75px));opacity:0;transition:opacity .2s}
+#pg .sz{transition:transform .2s,outline-color .2s;outline:1.5px solid transparent;outline-offset:2px}
+@media(hover:hover){
+#pg .sz.colp:hover:not(.on){outline-color:#111}
+#pg .sz.colp.x:hover:not(.on){outline-color:#b5b5b5}
+#pg .sz.x:hover .cd::after{opacity:1}}
+
+/* product page: "you may also like" cards = same effects as home cards */
+#pg .rel .sw i{transition:transform .2s,outline-color .2s;outline:1.5px solid transparent;outline-offset:2px}
+@media(hover:hover){
+#pg .rel .card:hover .img::before,#pg .rel .card:hover .img::after{transform:scale(1.08)}
+#pg .rel .card:hover .img::after{opacity:1}
+#pg .rel .add:hover{background:#111;color:#fff}
+#pg .rel .sw i:hover{outline-color:#111;transform:scale(1.15)}
+#pg .rel .sw i.x:hover{outline-color:#b5b5b5}
+#pg .rel .sw i.x:hover::after{opacity:1}}
+@media(hover:none){#pg .rel .card:active .img::before,#pg .rel .card:active .img::after{transform:scale(1.05)}#pg .rel .card:active .img::after{opacity:1}}
 </style></head><body>
 <div class="ann"><button id="ap" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><span id="at">Free delivery on orders above Rs.5,000</span><button id="an" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div>
-<header><button id="bg" aria-label="Menu" style="font-size:20px;justify-self:start"><i class="fa-solid fa-bars"></i></button><a class="logo" href="#"><img class="lg" src="data:image/jpeg;base64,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" alt="Khanieran logo"><span>KHANIERAN</span></a><div class="ic"><button id="sbtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button id="cb" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><sup id="cc">0</sup></button></div></header>
+<header><button id="bg" aria-label="Menu" style="font-size:20px;justify-self:start"><i class="fa-solid fa-bars"></i></button><a class="logo" href="#top"><img class="lg" src="data:image/jpeg;base64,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" alt="Khanieran logo"><span>KHANIERAN</span></a><div class="ic"><button id="sbtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button id="cb" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><sup id="cc">0</sup></button></div></header>
 
 <div class="menu" id="menu"><div class="mh"><button id="mx" style="font-size:22px;justify-self:start"><i class="fa-solid fa-xmark"></i></button><span class="logo">KHANIERAN</span><span></span></div>
-<a class="mi" href="#top" data-c>HOME</a><a class="mi" href="#cats" data-c>NEW ARRIVALS</a><a class="mi" href="#cats" data-c>HOODIES</a><a class="mi" href="#cats" data-c>JACKETS</a><a class="mi" href="#cats" data-c>BOTTOMS</a><a class="mi" href="#polos" data-c>OVERSIZED POLOS</a>
-<button class="mi" data-t="s1">HERITAGE <span><i class="fa-solid fa-chevron-right"></i></span></button><div class="sub" id="s1"><a class="mi s" href="#polos" data-c>TEXTURED</a><a class="mi s" href="#polos" data-c>ZIP</a></div>
-<button class="mi" data-t="s2">THE COLLECTION <span><i class="fa-solid fa-chevron-right"></i></span></button><div class="sub" id="s2"><a class="mi s" href="#shirts" data-c>SHIRTS</a><a class="mi s" href="#coats" data-c>OVERCOATS</a><a class="mi s" href="#polos" data-c>POLOS</a><a class="mi s" href="#hoodies" data-c>HOODIES</a></div>
-<a class="mi" href="#cats" data-c>CAPS</a><a class="mi" href="#cats" data-c>CLEARANCE SALE</a>
+<a class="mi" href="#top" data-c>HOME</a><a class="mi" href="#/category/new-arrivals" data-c>NEW ARRIVALS</a><a class="mi" href="#/category/hoodies" data-c>HOODIES</a><a class="mi" href="#/category/jackets" data-c>JACKETS</a><a class="mi" href="#/category/bottoms" data-c>BOTTOMS</a><a class="mi" href="#/category/oversized-polos" data-c>OVERSIZED POLOS</a>
+<button class="mi" data-t="s1">HERITAGE <span><i class="fa-solid fa-chevron-right"></i></span></button><div class="sub" id="s1"><a class="mi s" href="#/category/textured" data-c>TEXTURED</a><a class="mi s" href="#/category/zip" data-c>ZIP</a></div>
+<button class="mi" data-t="s2">THE COLLECTION <span><i class="fa-solid fa-chevron-right"></i></span></button><div class="sub" id="s2"><a class="mi s" href="#/category/shirts" data-c>SHIRTS</a><a class="mi s" href="#/category/overcoats" data-c>OVERCOATS</a><a class="mi s" href="#/category/polos" data-c>POLOS</a><a class="mi s" href="#/category/hoodies" data-c>HOODIES</a></div>
+<a class="mi" href="#/category/caps" data-c>CAPS</a><a class="mi" href="#/category/clearance" data-c>CLEARANCE SALE</a>
 <p style="margin:22px 4px"><i class="fa-regular fa-user"></i>&nbsp; Register / Login</p></div><div class="mbk" id="mbk"></div>
 
-<div class="hero" id="top"><div class="hs on" style="background:linear-gradient(#cfe3ea,#1d2a33 60%,#0c1013)"></div><div class="hs" style="background:linear-gradient(#e7dccd,#4a3a2c 60%,#1a1410)"></div><div class="hs" style="background:linear-gradient(#bfc9d4,#2a3a4d 60%,#10161e)"></div>
-<h1>WINTER DROP</h1><a class="ul" href="#cats">LIVE NOW</a></div>
+<div id="home"><div class="hero" id="top"><div class="hs on" style="background:linear-gradient(#cfe3ea,#1d2a33 60%,#0c1013)"></div><div class="hs" style="background:linear-gradient(#e7dccd,#4a3a2c 60%,#1a1410)"></div><div class="hs" style="background:linear-gradient(#bfc9d4,#2a3a4d 60%,#10161e)"></div>
+<h1>WINTER DROP</h1><a class="ul" href="#/category/new-arrivals">LIVE NOW</a></div>
 
 <div class="tiles" id="cats">
-<a class="tile" href="#polos" style="background:linear-gradient(160deg,#6b5b4d,#2a211a)">JACKETS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
-<a class="tile" href="#polos" style="background:linear-gradient(160deg,#2c3a55,#0f1624)">OVERSIZED POLOS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
-<a class="tile" href="#shirts" style="background:linear-gradient(160deg,#8a7a63,#3a2f23)">POLOS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
-<a class="tile" href="#coats" style="background:linear-gradient(160deg,#cdbfa8,#7d6f5a)">BOTTOMS <span><i class="fa-solid fa-arrow-right-long"></i></span></a></div>
-<div id="app"></div>
+<a class="tile" href="#/category/jackets" style="background:linear-gradient(160deg,#6b5b4d,#2a211a)">JACKETS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+<a class="tile" href="#/category/oversized-polos" style="background:linear-gradient(160deg,#2c3a55,#0f1624)">OVERSIZED POLOS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+<a class="tile" href="#/category/polos" style="background:linear-gradient(160deg,#8a7a63,#3a2f23)">POLOS <span><i class="fa-solid fa-arrow-right-long"></i></span></a>
+<a class="tile" href="#/category/bottoms" style="background:linear-gradient(160deg,#cdbfa8,#7d6f5a)">BOTTOMS <span><i class="fa-solid fa-arrow-right-long"></i></span></a></div>
+<div id="app"></div></div><div id="pg" style="display:none"></div>
 
 <footer><div class="fg">
 <div class="fc"><h4>OUR COMPANY</h4><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">FAQs</a><a href="#">Terms of Service</a></div>
@@ -175,14 +279,15 @@ p:{
 "Hoodie – Charcoal":U("1761792579442-bd9eb607c62f",500),
 "Hoodie Set – White":U("1620799140188-3b2a02fd9a77",500)}};
 var C=["#111","#f2f2f2","#6f8fb3","#c0502d","#6b7a4a"];
+var OUT={"Textured Polo – Black":[3],"Classic Polo – Black":[1],"Oversized Polo – Navy":[2,3],"Check Shirt – Blue":[3],"Casual Shirt – Sand":[1],"Oxford Shirt – Red":[2],"Puffer Jacket – Green":[3],"Winter Jacket – Black":[1,3],"Pullover Hoodie – Grey":[2],"Hoodie – Red":[3],"Hooded Jacket – Green":[1]};
 var S=[
 ["polos","HERITAGE","POLOS","Polos that carry a timeless style.","linear-gradient(#cdb99a,#5a4632)",[["Zip Polo – Pack of 2",6600,5999,0,0],["Zip Polo – Pack of 3",10500,7999,1,0],["Textured Polo – Black",5000,2499,0,4.9],["Textured Polo – Beige",5000,2499,0,0],["Classic Polo – Black",4500,2299,0,4.6],["Oversized Polo – Navy",5500,2799,0,4.8]]],
 ["shirts","FULL SLEEVES","SHIRTS","Classic style, new era fit.","linear-gradient(#b9c7d3,#3d5266)",[["Check Shirt – Blue",7000,4999,0,4.4],["Stripe Shirt – Grey",7000,3199,1,5],["Stripe Shirt – Olive",7000,3199,0,0],["Casual Shirt – Sand",6500,3499,0,4.5],["Oxford Shirt – Red",7500,3999,0,4.7],["Formal Shirt – Navy",8000,4499,0,4.6],["Dress Shirt – Charcoal",8500,4799,0,4.8]]],
 ["coats","LONG","OVERCOATS","Command attention with every step.","linear-gradient(#7a6a58,#1c1612)",[["Overcoat – Black",12000,4999,0,4.3],["Overcoat – Beige",12000,4999,1,5],["Overcoat – Pack of 2",24000,9499,0,0],["Puffer Jacket – Green",14000,7999,0,4.8],["Padded Jacket – Black",13500,6999,0,4.5],["Winter Jacket – Black",15000,8499,0,4.9],["Wool Coat – Charcoal",18000,10999,0,4.6],["Leather Jacket – Brown",20000,12999,1,4.7]]],
 ["hoodies","COZY","HOODIES","Warm layers for everyday comfort.","linear-gradient(#9aa5ad,#2b3238)",[["Pullover Hoodie – Grey",6000,3499,0,4.7],["Hoodie – Red",6500,3799,0,4.9],["Hooded Jacket – Green",8000,4999,0,4.8],["Hoodie – White",6000,3299,1,4.6],["Hoodie – Charcoal",6000,3499,0,4.5],["Hoodie Set – White",9000,5499,0,4.3]]]];
-$("app").innerHTML=S.map(function(s,si){return'<div id="'+s[0]+'" class="bn" style="background:'+s[4]+'"><small>'+s[1]+'</small><h2>'+s[2]+'</h2><p>'+s[3]+'</p></div><div class="row">'+
+$("app").innerHTML=S.map(function(s,si){return'<div id="'+s[0]+'" class="bn" style="background:'+s[4]+'"><small>'+s[1]+'</small><h2>'+s[2]+'</h2><p>'+s[3]+'</p></div><div style="text-align:right;padding:14px 16px 0"><a class="ul va" href="#/category/'+["polos","shirts","overcoats","hoodies"][si]+'">VIEW ALL '+s[2]+'<i class="fa-solid fa-arrow-right-long"></i></a></div><div class="row" style="padding-top:12px">'+
 s[5].map(function(p,pi){var r=p[4],n=Math.round(r||0),st=('<i class="fa-solid fa-star"></i>'.repeat(n)+'<i class="fa-regular fa-star"></i>'.repeat(5-n));
-return'<div class="card"><div class="img"'+(IMG.p[p[0]]?' style="background:url('+IMG.p[p[0]]+') center/cover no-repeat"':'')+'>'+(IMG.p[p[0]]?'':'PRODUCT IMAGE')+(p[3]?'<span class="tag">SOLD OUT</span>':'<button class="add" data-s="'+si+'" data-p="'+pi+'"><i class="fa-solid fa-bag-shopping" data-s="'+si+'" data-p="'+pi+'" style="margin-right:6px"></i>ADD TO CART</button>')+'</div><div class="sw">'+C.slice(0,4).map(function(c){return'<i style="background:'+c+'"></i>'}).join("")+'</div><h3>'+p[0].toUpperCase()+'</h3><div class="st">'+st+' <span>('+(r?"5":"0")+')</span></div><div class="pr"><s>'+f(p[1])+'</s><b>'+f(p[2])+'</b></div></div>'}).join("")+'</div>'}).join("");
+return'<div class="card" data-id="'+si+'-'+pi+'"><div class="img"'+(IMG.p[p[0]]?' style="--bg:url('+IMG.p[p[0]]+')'+(IMG.g&&IMG.g[p[0]]&&IMG.g[p[0]][1]?';--bg2:url('+IMG.g[p[0]][1]+')':'')+'"':'')+'>'+(IMG.p[p[0]]?'':'PRODUCT IMAGE')+(p[3]?'<span class="tag">SOLD OUT</span>':'<button class="add" data-s="'+si+'" data-p="'+pi+'"><i class="fa-solid fa-bag-shopping" data-s="'+si+'" data-p="'+pi+'" style="margin-right:6px"></i>ADD TO CART</button>')+'</div><div class="sw">'+C.slice(0,4).map(function(c,k){var o=p[3]||(OUT[p[0]]||[]).indexOf(k)>-1;return'<i'+(o?' class="x" title="Out of stock"':'')+' style="background:'+c+'"></i>'}).join("")+'</div><h3>'+p[0].toUpperCase()+'</h3><div class="st">'+st+' <span>('+(r?"5":"0")+')</span></div><div class="pr"><s>'+f(p[1])+'</s><b>'+f(p[2])+'</b></div></div>'}).join("")+'</div>'}).join("");
 function draw(){$("cc").textContent=cart.length;$("ci").innerHTML=cart.length?cart.map(function(p,i){return'<div class="ci"><div>'+p[0]+'<br><b>'+f(p[2])+'</b></div><button data-r="'+i+'" aria-label="Remove"><i class="fa-regular fa-trash-can" data-r="'+i+'"></i></button></div>'}).join(""):'<p style="color:var(--mut)">Your cart is empty.</p>';$("tt").textContent=f(cart.reduce(function(a,p){return a+p[2]},0))}
 document.addEventListener("click",function(e){var t=e.target;
 if(t.dataset.p!==undefined){cart.push(S[t.dataset.s][5][t.dataset.p]);draw();$("dr").classList.add("on")}
@@ -199,9 +304,9 @@ var M=["Free delivery on orders above Rs.5,000","Winter drop is live now!"],mi=0
 function am(d){mi=(mi+d+M.length)%M.length;$("at").textContent=M[mi]}$("ap").onclick=function(){am(-1)};$("an").onclick=function(){am(1)};
 var hs=document.querySelectorAll(".hs"),h=0;setInterval(function(){hs[h].classList.remove("on");h=(h+1)%hs.length;hs[h].classList.add("on")},4500);
 function setBg(q,a){document.querySelectorAll(q).forEach(function(e,i){if(a[i]){e.style.backgroundImage="url("+a[i]+")";e.style.backgroundSize="cover";e.style.backgroundPosition="center";e.style.backgroundRepeat="no-repeat"}})}
-$("hoodies").insertAdjacentHTML("beforeend",'<a href="#top" onclick="window.scrollTo({top:0,behavior:&quot;smooth&quot;});return false" style="background:#fff;color:#000;text-shadow:none;padding:12px 40px;margin-top:12px;font-size:13px;letter-spacing:.2em">SHOP NOW</a>');
+$("hoodies").insertAdjacentHTML("beforeend",'<a href="#/category/hoodies" style="background:#fff;color:#000;text-shadow:none;padding:12px 40px;margin-top:12px;font-size:13px;letter-spacing:.2em">SHOP NOW</a>');
 $("hoodies").style.height="clamp(400px,46vw,640px)";$("hoodies").style.paddingBottom="18px";
-setBg(".hs",IMG.hero);setBg(".tile",IMG.tiles);setBg(".bn",IMG.banners);
+setBg(".hs",IMG.hero);setBg(".tile",IMG.tiles);document.querySelectorAll(".tile").forEach(function(e){var b=e.style.backgroundImage;if(b&&b.indexOf("url")>-1){e.style.setProperty("--bg",b);e.style.backgroundImage="none"}});setBg(".bn",IMG.banners);
 document.querySelectorAll(".row").forEach(function(r){var d=0,x=0,l=0,m=0;
 r.addEventListener("mousedown",function(e){d=1;m=0;x=e.pageX;l=r.scrollLeft});
 window.addEventListener("mousemove",function(e){if(!d)return;var dx=e.pageX-x;if(Math.abs(dx)>4){m=1;r.classList.add("drag")}if(m)r.scrollLeft=l-dx});
@@ -218,10 +323,94 @@ var r=sFind(q);
 sR.innerHTML=r.length?r.map(function(x){var p=x[2],im=IMG.p[p[0]];return'<button class="sri" data-g="'+x[0]+'-'+x[1]+'"><span class="t"'+(im?' style="background-image:url('+im+')"':'')+'></span><span><b>'+p[0].toUpperCase()+'</b><small>'+(p[3]?'Sold out':'<s>'+f(p[1])+'</s>'+f(p[2]))+'</small></span></button>'}).join(""):'<p class="sm">No products found for "'+q.replace(/[<>&"]/g,"")+'".</p>'}
 function sOpen(){sp.classList.add("on");sk.classList.add("on");sRender();setTimeout(function(){sI.focus()},120)}
 function sClose(){sp.classList.remove("on");sk.classList.remove("on");sI.blur()}
-function sGo(id){sClose();var c=$("c"+id);if(!c)return;setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"center",inline:"center"});c.classList.add("hit");setTimeout(function(){c.classList.remove("hit")},2500)},250)}
+function sGo(id){sClose();location.hash="#/product/"+id}
 $("sbtn").onclick=sOpen;$("sx").onclick=sClose;sk.onclick=sClose;sI.oninput=sRender;
 sI.onkeydown=function(e){if(e.key==="Enter"){var r=sFind(sI.value);if(r.length)sGo(r[0][0]+"-"+r[0][1])}};
 sR.onclick=function(e){var g=e.target.closest("[data-g]"),c=e.target.closest("[data-q]");if(g)sGo(g.dataset.g);if(c){sI.value=c.dataset.q;sRender();sI.focus()}};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")sClose()});
+
+/* ===== pages: product + category ===== */
+var ALL=[];S.forEach(function(s,a){s[5].forEach(function(d,b){ALL.push({s:a,p:b,d:d})})});
+var CN=["Black","White","Blue","Rust"],SZ=["S","M","L","XL","XXL"],SK=["polos","shirts","overcoats","hoodies"];
+var CAT={
+"all":["ALL PRODUCTS","Everything in the store.",function(){return 1}],
+"new-arrivals":["NEW ARRIVALS","Fresh styles, just landed.",function(){return 1}],
+"polos":["POLOS","Polos that carry a timeless style.",function(x){return x.s==0}],
+"shirts":["SHIRTS","Classic style, new era fit.",function(x){return x.s==1}],
+"overcoats":["OVERCOATS","Command attention with every step.",function(x){return /coat/i.test(x.d[0])}],
+"jackets":["JACKETS","Layer up in style.",function(x){return /jacket/i.test(x.d[0])}],
+"hoodies":["HOODIES","Warm layers for everyday comfort.",function(x){return x.s==3}],
+"oversized-polos":["OVERSIZED POLOS","A relaxed, roomier fit.",function(x){return /oversized/i.test(x.d[0])}],
+"textured":["TEXTURED","Heritage textured polos.",function(x){return /textured/i.test(x.d[0])}],
+"zip":["ZIP","Heritage zip polos.",function(x){return /zip/i.test(x.d[0])}],
+"bottoms":["BOTTOMS","",function(){return 0}],
+"caps":["CAPS","",function(){return 0}],
+"clearance":["CLEARANCE SALE","50% off and more.",function(x){return (x.d[1]-x.d[2])/x.d[1]>=.5}]};
+var CHIPS=["all","polos","shirts","overcoats","jackets","hoodies","oversized-polos","bottoms","clearance"];
+function stars(r){var n=Math.round(r||0);return'<i class="fa-solid fa-star"></i>'.repeat(n)+'<i class="fa-regular fa-star"></i>'.repeat(5-n)}
+function cardHTML(x,fx){var p=x.d,si=x.s,pi=x.p,r=p[4],im=IMG.p[p[0]];
+return'<div class="card" data-id="'+si+'-'+pi+'"><div class="img"'+(im?' style="--bg:url('+im+')'+(IMG.g&&IMG.g[p[0]]&&IMG.g[p[0]][1]?';--bg2:url('+IMG.g[p[0]][1]+')':'')+'"':'')+'>'+(im?'':'PRODUCT IMAGE')+(p[3]?'<span class="tag">SOLD OUT</span>':'<button class="add" data-s="'+si+'" data-p="'+pi+'"><i class="fa-solid fa-bag-shopping" data-s="'+si+'" data-p="'+pi+'" style="margin-right:6px"></i>ADD TO CART</button>')+'</div><div class="sw">'+C.slice(0,4).map(function(c,k){var o=fx&&(p[3]||(OUT[p[0]]||[]).indexOf(k)>-1);return'<i'+(o?' class="x" title="Out of stock"':'')+' style="background:'+c+'"></i>'}).join("")+'</div><h3>'+p[0].toUpperCase()+'</h3><div class="st">'+stars(r)+' <span>('+(r?"5":"0")+')</span></div><div class="pr"><s>'+f(p[1])+'</s><b>'+f(p[2])+'</b></div></div>'}
+function showPage(h,t){var P=$("pg");P.innerHTML=h;P.style.display="";$("home").style.display="none";document.title=t+" \u2013 Khanieran";window.scrollTo(0,0)}
+function gridHTML(k,sort){var L=ALL.filter(CAT[k][2]);
+if(sort=="lo")L.sort(function(a,b){return a.d[2]-b.d[2]});else if(sort=="hi")L.sort(function(a,b){return b.d[2]-a.d[2]});
+return L.length?'<div class="grid">'+L.map(function(x){return cardHTML(x)}).join("")+'</div>':'<div class="empty">No products in this category yet.<br><a href="#/category/all">VIEW ALL PRODUCTS</a></div>'}
+function catPage(k){var c=CAT[k];
+if(!c){showPage('<div class="empty">Category not found.<br><a href="#top">BACK TO HOME</a></div>',"Not found");return}
+var n=ALL.filter(c[2]).length;
+showPage('<div class="bc"><a href="#top">Home</a><span>/</span>'+c[0]+'</div><div class="ch"><h1>'+c[0]+'</h1>'+(c[1]?'<p>'+c[1]+'</p>':'')+'</div>'
++'<div class="chips">'+CHIPS.map(function(x){return'<a href="#/category/'+x+'"'+(x==k?' class="on"':'')+'>'+CAT[x][0]+'</a>'}).join("")+'</div>'
++'<div class="tb"><span>'+n+' product'+(n==1?'':'s')+'</span><select id="so" aria-label="Sort"><option value="">Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option></select></div>'
++'<div id="gr">'+gridHTML(k,"")+'</div>',c[0]);
+$("so").onchange=function(){$("gr").innerHTML=gridHTML(k,this.value)}}
+var st={};
+var SKN=["HERITAGE POLOS","SHIRTS","OVERCOATS","HOODIES"],SZN=["Small","Medium","Large","XL"];
+var PACKC={"Zip Polo \u2013 Pack of 3":["BLACK BLUE RUST"]};
+var DESC={"Zip Polo \u2013 Pack of 3":"Half-sleeve zip polo in a lightweight, textured knit that keeps you cool through the warm months. The cut sits close to the body while staying easy through the sleeves and waist. Dress it up for formal occasions or wear it every day."};
+function productPage(si,pi){var sec=S[si],p=sec[5][pi],r=p[4],off=Math.round((p[1]-p[2])/p[1]*100),im=IMG.p[p[0]];
+var pk=p[0].match(/Pack of (\d+)/i),CO=pk?(PACKC[p[0]]||["ASSORTED"]):["BLACK","WHITE","BLUE","RUST"];
+var G=(IMG.g&&IMG.g[p[0]])||(im?[im,im,im,im]:[]);
+var OFF=pk?[]:(p[3]?[0,1,2,3]:(OUT[p[0]]||[])),dc=0;while(OFF.indexOf(dc)>-1&&dc<3)dc++;
+st={si:si,pi:pi,size:SZN[0],col:dc,qty:1,CO:CO};
+var rel=ALL.filter(function(x){return x.s==si&&x.p!=pi}).slice(0,4);
+var pv=pi>0?'<a href="#/product/'+si+'-'+(pi-1)+'">\u2039 Previous</a>':'<a class="off">\u2039 Previous</a>',nx=pi<sec[5].length-1?'<a href="#/product/'+si+'-'+(pi+1)+'">Next \u203a</a>':'<a class="off">Next \u203a</a>';
+showPage('<div class="bar"><div class="bc"><a href="#top">Home</a><span>/</span><a href="#/category/'+SK[si]+'">'+SKN[si]+'</a><span>/</span>'+p[0]+'</div><div class="pn">'+pv+nx+'</div></div>'
++'<div class="pd"><div class="pgal"><div class="big" id="mi"'+(G[0]?' style="--bg:url('+G[0]+')"':'')+'>'+(G[0]?'':'PRODUCT IMAGE')+'</div>'
++(G.length>1?'<div class="thm">'+G.map(function(g,i){return'<button data-th="'+g+'" class="'+(i?'':'on')+'" style="background-image:url('+g+')" aria-label="Image '+(i+1)+'"></button>'}).join("")+'</div>':'')+'</div>'
++'<div class="pi"><h1>'+p[0]+'</h1><div class="vd"><a href="#/category/all">Khanieran</a></div>'
++'<div class="pp"><s>'+f(p[1])+'</s><b>'+f(p[2])+'</b>'+(off>0?'<em>'+off+'% off</em>':'')+'<span class="bdg">Sale</span></div>'
++'<div class="lb">SIZE: <b id="sn">'+st.size+'</b></div><div class="opt">'+SZN.map(function(z,i){return'<button class="sz'+(i?'':' on')+'" data-sz="'+z+'">'+z+'</button>'}).join("")+'</div>'
++'<div class="lb">'+(pk?'PACK OF '+pk[1]:'COLOR')+': <b id="cn">'+CO[dc]+'</b></div><div class="opt">'+CO.map(function(c,i){var o=OFF.indexOf(i)>-1;return'<button class="sz'+(pk?'':' colp')+(!p[3]&&i==dc?' on':'')+(o?' x':'')+'" data-cl="'+i+'"'+(o?' title="Out of stock" aria-disabled="true"':'')+'>'+(pk?'':'<i class="cd" style="background:'+C[i]+'"></i>')+c+'</button>'}).join("")+'</div>'
++'<div class="lb">QUANTITY</div><div class="qty"><button data-qd="-1" aria-label="Decrease">\u2212</button><span id="qv">1</span><button data-qd="1" aria-label="Increase">+</button></div>'
++(p[3]?'<button class="btn" disabled style="margin-top:20px">SOLD OUT</button>'
+:'<button class="btn" data-act="add" style="margin-top:20px">ADD TO CART</button><button class="btn p" data-act="buy">BUY IT NOW</button>')
++'<div class="sv"><span><i class="fa-solid fa-truck-fast"></i>Free Shipping</span><span><i class="fa-solid fa-rotate"></i>Easy Exchange</span></div>'
++'<div class="ds"><h3>DESCRIPTION</h3><p>'+(DESC[p[0]]||sec[3])+'</p></div>'
++'<div class="acc"><details><summary>SHIPPING &amp; DELIVERY</summary><p><b style="color:var(--fg);font-weight:500">All Over Pakistan</b><br>Free delivery on orders above Rs.5,000.</p></details><details><summary>CARE INSTRUCTIONS</summary><p>Wash in cold water on a gentle cycle. See the care label for additional guidelines.</p></details></div></div></div>'
++(rel.length?'<h2 class="sh">YOU MAY ALSO LIKE</h2><div class="grid rel">'+rel.map(function(x){return cardHTML(x,1)}).join("")+'</div>':''),p[0])}
+function stLabel(){return S[st.si][5][st.pi][0]+" \u2013 "+st.size+" / "+st.CO[st.col]}
+$("pg").addEventListener("click",function(e){var t=e.target.closest("[data-sz],[data-cl],[data-qd],[data-act],[data-th]");if(!t||st.si===undefined)return;
+var p=S[st.si][5][st.pi],d=t.dataset;
+function on(q){document.querySelectorAll(q).forEach(function(b){b.classList.toggle("on",b===t)})}
+if(d.th){$("mi").style.setProperty("--bg","url("+d.th+")");on(".thm button")}
+else if(d.sz){st.size=d.sz;$("sn").textContent=d.sz;on("[data-sz]")}
+else if(d.cl!==undefined){if(t.classList.contains("x"))return;st.col=+d.cl;$("cn").textContent=st.CO[st.col];on("[data-cl]")}
+else if(d.qd){st.qty=Math.max(1,Math.min(10,st.qty+ +d.qd));$("qv").textContent=st.qty}
+else if(d.act=="add"){for(var i=0;i<st.qty;i++)cart.push([stLabel(),p[1],p[2]]);draw();$("dr").classList.add("on")}
+else if(d.act=="buy"){var tt=p[2]*st.qty;window.open("https://wa.me/923162619657?text="+encodeURIComponent("Hello! I would like to place an order:\n\n1. "+stLabel()+" x"+st.qty+" - "+f(tt)+"\n\nTotal: "+f(tt)),"_blank")}});
+document.addEventListener("click",function(e){var t=e.target;
+var a=t.closest('a[href="#"]');if(a){e.preventDefault();return}
+if(t.closest(".add"))return;var c=t.closest(".card[data-id]");if(c)location.hash="#/product/"+c.dataset.id});
+var homeY=0,last="home";
+function route(){var h=location.hash,m,hm=$("home");
+if(hm.style.display!=="none")homeY=window.scrollY||0;
+$("menu").classList.remove("on");sClose();
+if((m=h.match(/^#\/product\/(\d+)-(\d+)$/))&&S[m[1]]&&S[m[1]][5][m[2]]){productPage(+m[1],+m[2]);last="page"}
+else if(m=h.match(/^#\/category\/([a-z-]+)$/)){catPage(m[1]);last="page"}
+else{$("pg").style.display="none";hm.style.display="";document.title="Khanieran \u2013 Clothing Store";
+if(h.length>1&&h.charAt(1)!="/"){var el=document.getElementById(h.slice(1));if(el)setTimeout(function(){el.scrollIntoView()},0)}
+else if(last=="page")window.scrollTo(0,homeY);
+last="home"}}
+window.addEventListener("hashchange",route);
 draw();
+route();
 </script></body></html>
