@@ -325,14 +325,18 @@ $("bg").onclick=function(){$("menu").classList.add("on")};$("mx").onclick=functi
 $("cb").onclick=function(){$("dr").classList.add("on")};$("cx").onclick=function(){$("dr").classList.remove("on")};
 /* ORDER EMAIL: order ki details is email par aati hain (FormSubmit.co ke zariye, free). */
 var ORDER_EMAIL="ua5324150@gmail.com";
+/* Web3Forms: web3forms.com par email daal kar jo Access Key aaye wo yahan "" ke andar paste karein. Agar yahan key ho to FormSubmit ki jagah ye use hoga. */
+var WEB3_KEY="f9469a42-f3dd-478e-b21e-18655dd97841";
 function showBanner(t,bad){var b=$("ordok");b.textContent=t;b.style.background=bad?"#b3261e":"#1f9d55";b.classList.add("on");setTimeout(function(){b.classList.remove("on")},5000)}
 function sendOrder(m,d){d=d||{};
 var body={_subject:"New Order - "+(d.firstName||"")+" "+(d.lastName||""),_template:"table",_captcha:"false",
 Name:(d.firstName||"")+" "+(d.lastName||""),Email:d.email||"",Phone:d.phoneEntered||"",Address:d.address||"",PostalCode:d.postalCode||"",
 Products:(d.items||[]).join("\n"),Total:f(d.total||0),_replyto:d.email||""};
-try{fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){console.log("FormSubmit:",r.status,j);
+var url="https://formsubmit.co/ajax/"+ORDER_EMAIL;
+if(WEB3_KEY){url="https://api.web3forms.com/submit";body.access_key=WEB3_KEY;body.subject=body._subject;body.name=body.Name;body.email=body.Email;body.message=m}
+try{fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){console.log("Order response:",r.status,j);
 if(r.ok&&String(j.success)!=="false")showBanner("Your order has been submitted");
-else showBanner("Order not sent: "+(j.message||("error "+r.status)),true)})}).catch(function(e){console.log("FormSubmit error:",e);showBanner("Order not sent: could not reach the server. Open the live website (not the file from your computer) and try again.",true)})}catch(x){showBanner("Order not sent. Please try again.",true)}}
+else showBanner("Order not sent: "+(j.message||("error "+r.status)),true)})}).catch(function(e){console.log("Order error:",e);showBanner("Order not sent: could not reach the server. Open the live website (not the file from your computer) and try again.",true)})}catch(x){showBanner("Order not sent. Please try again.",true)}}
 function pkNum(n){n=n.replace(/\D/g,"");if(n.indexOf("00")==0)n=n.slice(2);if(n.charAt(0)=="0")n="92"+n.slice(1);return n}
 var pend=null;
 function openOrder(items,total,fromCart){pend={items:items,total:total,cart:fromCart};
