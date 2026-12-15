@@ -330,8 +330,9 @@ function sendOrder(m,d){d=d||{};
 var body={_subject:"New Order - "+(d.firstName||"")+" "+(d.lastName||""),_template:"table",_captcha:"false",
 Name:(d.firstName||"")+" "+(d.lastName||""),Email:d.email||"",Phone:d.phoneEntered||"",Address:d.address||"",PostalCode:d.postalCode||"",
 Products:(d.items||[]).join("\n"),Total:f(d.total||0),_replyto:d.email||""};
-showBanner("Your order has been submitted");
-try{fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)showBanner("Sorry, order could not be sent. Please try again.",true)}).catch(function(){showBanner("Sorry, order could not be sent. Please try again.",true)})}catch(x){showBanner("Sorry, order could not be sent. Please try again.",true)}}
+try{fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){console.log("FormSubmit:",r.status,j);
+if(r.ok&&String(j.success)!=="false")showBanner("Your order has been submitted");
+else showBanner("Order not sent: "+(j.message||("error "+r.status)),true)})}).catch(function(e){console.log("FormSubmit error:",e);showBanner("Order not sent: could not reach the server. Open the live website (not the file from your computer) and try again.",true)})}catch(x){showBanner("Order not sent. Please try again.",true)}}
 function pkNum(n){n=n.replace(/\D/g,"");if(n.indexOf("00")==0)n=n.slice(2);if(n.charAt(0)=="0")n="92"+n.slice(1);return n}
 var pend=null;
 function openOrder(items,total,fromCart){pend={items:items,total:total,cart:fromCart};
