@@ -2528,8 +2528,10 @@
                 fetch(url, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"}, body: JSON.stringify(body)}).then(function (r) {
                     return r.json().catch(function () {return {}}).then(function (j) {
                         console.log("Order response:", r.status, j);
-                        if (r.ok && String(j.success) !== "false") done(true);
-                        else done(false, "Order not sent: " + (j.message || ("error " + r.status)))
+                        /* Only accept an explicit Web3Forms success response.
+                           HTTP 200 alone is not enough to confirm that the email was accepted. */
+                        if (r.ok && String(j.success).toLowerCase() === "true") done(true);
+                        else done(false, "Order not sent: " + (j.message || ("Web3Forms response error " + r.status)))
                     })
                 }).catch(function (e) {console.log("Order error:", e); done(false, "Order not sent: could not reach the server. Open the live website (not the file from your computer) and try again.")})
             } catch (x) {done(false, "Order not sent. Please try again.")}
