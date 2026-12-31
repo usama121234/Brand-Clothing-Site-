@@ -2398,7 +2398,7 @@
         /* ===== REVIEWS =====
            REVIEWS_URL me Google Apps Script ka web app link paste karein, tab reviews sab visitors ko nazar aayenge.
            Khali chhorne par review sirf usi browser me save hota hai jisme likha gaya. */
-        var REVIEWS_URL = "";
+        var REVIEWS_URL = "https://script.google.com/macros/s/AKfycbwZKOHefGeMMWN1G_Smo1WeRqidjcgtHuumkRNm_1LlNSDXWR2mrWh0XRqjzbIB1vk0kQ/exec";
         var RV = {}, rvPick = 0;
         if (!REVIEWS_URL) try {RV = JSON.parse(localStorage.getItem("eran_rv")) || {}} catch (e) {}
         function rvEsc(t) {return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")}
