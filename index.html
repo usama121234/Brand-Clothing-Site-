@@ -2764,13 +2764,27 @@
         STOCK[TP] = {Small: 2, Medium: 2, Large: 2};
         STOCK[KH] = {Small: 2, Medium: 3, Large: 2};
         if (!REVIEWS_URL) try {SOLD = JSON.parse(localStorage.getItem("eran_sold")) || {}} catch (e) {}
+        /* Sab sizes bik jayein to product poori website par OUT OF STOCK */
+        function syncStock() {
+            S.forEach(function (sec) {sec[5].forEach(function (p) {
+                if (!STOCK[p[0]]) return;
+                if (p.manual === undefined) p.manual = p[3];
+                p[3] = p.manual || (Object.keys(STOCK[p[0]]).every(function (z) {return !stLeft(p[0], z)}) ? 1 : 0);
+            })});
+            document.querySelectorAll(".card[data-id]").forEach(function (c) {
+                var id = c.getAttribute("data-id").split("-"), p = S[id[0]][5][id[1]], add = c.querySelector(".add");
+                if (!p[3] || !add) return;
+                add.outerHTML = '<span class="tag">OUT OF STOCK</span>';
+                c.querySelectorAll(".sw i").forEach(function (i) {i.classList.add("x"); i.title = "Out of stock"});
+            });
+        }
         function stLeft(n, z) {return STOCK[n] ? Math.max(0, STOCK[n][z] - ((SOLD[n] || {})[z] || 0)) : Infinity}
         function stInCart(n, z) {return cart.filter(function (c) {return c[0].indexOf(n + " \u2013 " + z + " /") === 0}).length}
         function stParse(items) {var L = []; items.forEach(function (t) {var m = t.match(/^\d+\.\s*(.*) \u2013 (Small|Medium|Large) \/ .*?(?: x(\d+))? - PKR/); if (m && STOCK[m[1]]) L.push({product: m[1], size: m[2], qty: +(m[3] || 1)})}); return L}
         function stOk(items) {var need = {}; return stParse(items).every(function (x) {var k = x.product + "|" + x.size; need[k] = (need[k] || 0) + x.qty; return need[k] <= stLeft(x.product, x.size)})}
         function stAdd(x) {var o = SOLD[x.product] = SOLD[x.product] || {}; o[x.size] = (o[x.size] || 0) + (+x.qty || 0)}
         function stSell(items) {
-            var L = stParse(items); if (!L.length) return; L.forEach(stAdd);
+            var L = stParse(items); if (!L.length) return; L.forEach(stAdd); syncStock();
             if (REVIEWS_URL) fetch(REVIEWS_URL, {method: "POST", body: JSON.stringify({type: "stock", items: L})}).catch(function (e) {console.log("Stock save error:", e)});
             else try {localStorage.setItem("eran_sold", JSON.stringify(SOLD))} catch (e) {}
         }
@@ -2784,7 +2798,18 @@
             var none = !stLeft(n, st.size);
             document.querySelectorAll("#pg [data-act]").forEach(function (b) {if (!b.dataset.html) b.dataset.html = b.innerHTML; b.disabled = none; b.innerHTML = none ? "OUT OF STOCK" : b.dataset.html});
         }
-        if (REVIEWS_URL) fetch(REVIEWS_URL + "?type=stock").then(function (r) {return r.json()}).then(function (L) {SOLD = {}; L.forEach(stAdd); stockPaint()}).catch(function (e) {console.log("Stock load error:", e)});
+        function loadStock() {
+            if (!REVIEWS_URL) return Promise.resolve();
+            return fetch(REVIEWS_URL + "?type=stock", {cache: "no-store"}).then(function (r) {return r.json()}).then(function (L) {SOLD = {}; L.forEach(stAdd); syncStock(); stockPaint(true)}).catch(function (e) {console.log("Stock load error:", e)});
+        }
+        loadStock().then(function () {stockPaint()});
+        setInterval(loadStock, 30000);
+        syncStock();
+        var placeOrder = $("obuy").onclick;
+        $("obuy").onclick = function () {
+            var b = this; b.disabled = true;
+            Promise.race([loadStock(), new Promise(function (ok) {setTimeout(ok, 8000)})]).then(function () {b.disabled = false; placeOrder.call(b)});
+        };
         function stLabel() {return S[st.si][5][st.pi][0] + " \u2013 " + st.size + " / " + st.CO[st.col]}
         $("pg").addEventListener("click", function (e) {
             var t = e.target.closest("[data-sz],[data-cl],[data-qd],[data-act],[data-th]"); if (!t || st.si === undefined) return;
